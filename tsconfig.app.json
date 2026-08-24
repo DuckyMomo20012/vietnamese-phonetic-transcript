@@ -10,7 +10,7 @@
     "moduleResolution": "Bundler",
     "ignoreDeprecations": "6.0",
     "paths": {
-      "@/*": ["./lib/*"]
+      "@/*": ["./src/*"]
     },
     "resolveJsonModule": true,
     "types": ["node"],
@@ -26,6 +26,6 @@
     "isolatedModules": true,
     "skipLibCheck": true
   },
-  "include": ["lib"],
+  "include": ["src"],
   "exclude": ["dist", "node_modules"]
 }

@@ -2,7 +2,7 @@ import { defineConfig } from 'tsdown'
 
 export default defineConfig({
   entry: {
-    index: 'lib/index.ts',
+    index: 'src/index.ts',
   },
   format: ['esm', 'cjs'],
   dts: {
