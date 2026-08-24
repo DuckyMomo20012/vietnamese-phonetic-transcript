@@ -1,0 +1,8 @@
+shellEmulator: true
+
+trustPolicy: no-downgrade
+
+saveExact: true
+allowBuilds:
+  esbuild: false
+  unrs-resolver: false

@@ -1,15 +1,4 @@
 {
-  "extends": "./tsconfig.base.json",
-  "compilerOptions": {
-    /* If NOT transpiling with TypeScript: */
-    "moduleResolution": "Bundler",
-    "module": "ESNext",
-    "noEmit": true,
-    /* Path Aliases */
-    "baseUrl": ".",
-    "paths": {
-      "@/*": ["lib/*"]
-    }
-  },
-  "include": ["lib", "./tests"]
+  "references": [{ "path": "./tsconfig.node.json" }, { "path": "./tsconfig.app.json" }, { "path": "./tsconfig.test.json" }],
+  "files": []
 }
