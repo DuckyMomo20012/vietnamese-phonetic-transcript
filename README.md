@@ -43,7 +43,7 @@
 
 <!-- Table of Contents -->
 
-# :notebook_with_decorative_cover: Table of Contents
+## :notebook_with_decorative_cover: Table of Contents
 
 - [Getting Started](#toolbox-getting-started)
   - [Prerequisites](#bangbang-prerequisites)
@@ -209,20 +209,20 @@ Here's how to use these functions:
 
 ```typescript
 import {
-  phoneticTranscriptWord,
   phoneticTranscriptSentence,
-} from 'vietnamese-phonetic-transcript';
+  phoneticTranscriptWord,
+} from 'vietnamese-phonetic-transcript'
 // Transcribe a single word
-const word = 'chào';
-const phoneticWord = phoneticTranscriptWord(word);
-console.log(`Phonetic transcription of "${word}": ${phoneticWord}`);
+const word = 'chào'
+const phoneticWord = phoneticTranscriptWord(word)
+console.log(`Phonetic transcription of "${word}": ${phoneticWord}`)
 ```
 
 ```typescript
 // Transcribe a full sentence
-const sentence = 'Xin chào, bạn có khỏe không?';
-const phoneticSentence = phoneticTranscriptSentence(sentence);
-console.log(`Phonetic transcription of the sentence: ${phoneticSentence}`);
+const sentence = 'Xin chào, bạn có khỏe không?'
+const phoneticSentence = phoneticTranscriptSentence(sentence)
+console.log(`Phonetic transcription of the sentence: ${phoneticSentence}`)
 ```
 
 ### Syllable Analysis
@@ -306,7 +306,9 @@ Why Only 1.2% of Theoretical Combinations Exist?
 ## :wave: Contributing
 
 <a href="https://github.com/DuckyMomo20012/vietnamese-phonetic-transcript/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=DuckyMomo20012/vietnamese-phonetic-transcript" />
+  <img
+  src="https://contrib.rocks/image?repo=DuckyMomo20012/vietnamese-phonetic-transcript"
+ alt="contributors" />
 </a>
 
 Contributions are always welcome!

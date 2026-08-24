@@ -1,1 +1,1 @@
-export * from './phonetic_transcript/phonetic_transcript';
+export * from './phonetic_transcript/phonetic_transcript'

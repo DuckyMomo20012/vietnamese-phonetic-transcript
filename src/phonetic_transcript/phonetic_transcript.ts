@@ -1,27 +1,27 @@
 export type PhoneticTranscript = {
-  main: string;
-  mainCharacter: string;
-  medial?: string;
-  medialCharacter?: string;
-  initial?: string;
-  initialCharacter?: string;
-  final?: string;
-  finalCharacter?: string;
-  toneMark: number;
-};
+  main: string
+  mainCharacter: string
+  medial?: string
+  medialCharacter?: string
+  initial?: string
+  initialCharacter?: string
+  final?: string
+  finalCharacter?: string
+  toneMark: number
+}
 
 export type Constraint = {
-  phoneme: string;
-  character: string;
-  initial?: Array<string>;
-  notInitial?: Array<string>;
-  medial?: Array<string>;
-  notMedial?: Array<string>;
-  main?: Array<string>;
-  notMain?: Array<string>;
-  final?: Array<string>;
-  notFinal?: Array<string>;
-};
+  phoneme: string
+  character: string
+  initial?: Array<string>
+  notInitial?: Array<string>
+  medial?: Array<string>
+  notMedial?: Array<string>
+  main?: Array<string>
+  notMain?: Array<string>
+  final?: Array<string>
+  notFinal?: Array<string>
+}
 
 // NOTE: Check the character orders, because "t" might be matched before "th"
 const initialList = [
@@ -68,7 +68,7 @@ const initialList = [
   { phoneme: 'ɣ-', character: 'g' },
 
   { phoneme: 'h-', character: 'h' },
-] satisfies Constraint[];
+] satisfies Constraint[]
 
 const medialList = [
   {
@@ -81,7 +81,7 @@ const medialList = [
     phoneme: '-u-',
     character: 'o',
   },
-] satisfies Constraint[];
+] satisfies Constraint[]
 
 const mainList = [
   {
@@ -136,7 +136,7 @@ const mainList = [
 
   { phoneme: '-uo-', character: 'uô', notFinal: ['zero'] },
   { phoneme: '-uo-', character: 'ua', final: ['zero'] },
-] satisfies Constraint[];
+] satisfies Constraint[]
 
 const finalList = [
   { phoneme: '-m', character: 'm' },
@@ -158,7 +158,7 @@ const finalList = [
 
   { phoneme: '-j', character: 'y', main: ['-ă-', '-ɤ-'] },
   { phoneme: '-j', character: 'i' },
-] satisfies Constraint[];
+] satisfies Constraint[]
 
 const toneMarkList = [
   { character: 'a', originalCharacter: 'a', toneMark: 1 },
@@ -244,124 +244,127 @@ const toneMarkList = [
   { character: 'ỷ', originalCharacter: 'y', toneMark: 4 },
   { character: 'ý', originalCharacter: 'y', toneMark: 5 },
   { character: 'ỵ', originalCharacter: 'y', toneMark: 6 },
-];
+]
 
-const transcriptToString = (transcript: PhoneticTranscript): string => {
+function transcriptToString(transcript: PhoneticTranscript): string {
   if (!transcript.main || !transcript.toneMark) {
-    throw new Error('Invalid phonetic transcript');
+    throw new Error('Invalid phonetic transcript')
   }
 
   return (
-    (transcript.initial?.replaceAll('-', '') || '') +
-    (transcript?.medial?.replaceAll('-', '') || '') +
-    transcript.main.replaceAll('-', '') +
-    (transcript.final?.replaceAll('-', '') || '') +
-    transcript.toneMark.toString()
-  );
-};
+    (((transcript.initial?.replaceAll('-', '')) ?? '') || '')
+    + (((transcript?.medial?.replaceAll('-', '')) ?? '') || '')
+    + transcript.main.replaceAll('-', '')
+    + (((transcript.final?.replaceAll('-', '')) ?? '') || '')
+    + transcript.toneMark.toString()
+  )
+}
 
-const buildPhoneticTranscript = (word: string): PhoneticTranscript => {
-  word = word.toLowerCase();
+function buildPhoneticTranscript(word: string): PhoneticTranscript {
+  word = word.toLowerCase()
 
-  let transcript = {
+  const transcript = {
     toneMark: 1,
-  } as PhoneticTranscript;
+  } as PhoneticTranscript
 
   // NOTE: Check tone mark
   toneMarkList.forEach((toneMark) => {
     if (toneMark.toneMark !== 1 && word.includes(toneMark.character)) {
-      transcript.toneMark = toneMark.toneMark;
+      transcript.toneMark = toneMark.toneMark
 
-      word = word.replace(toneMark.character, toneMark.originalCharacter);
+      word = word.replace(toneMark.character, toneMark.originalCharacter)
     }
-  });
+  })
 
   // NOTE: Check initial
   initialList.forEach((initial) => {
     if (
-      word.startsWith(initial.character) &&
-      word.length - initial.character.length > 0
+      word.startsWith(initial.character)
+      && word.length - initial.character.length > 0
     ) {
-      transcript.initial = initial.phoneme;
-      transcript.initialCharacter = initial.character;
+      transcript.initial = initial.phoneme
+      transcript.initialCharacter = initial.character
 
-      word = word.slice(initial.character.length);
+      word = word.slice(initial.character.length)
     }
-  });
+  })
 
   // NOTE: Check final
   finalList.forEach((final) => {
     if (
-      word.endsWith(final.character) &&
-      word.length - final.character.length > 0
+      word.endsWith(final.character)
+      && word.length - final.character.length > 0
     ) {
-      transcript.final = final.phoneme;
-      transcript.finalCharacter = final.character;
+      transcript.final = final.phoneme
+      transcript.finalCharacter = final.character
 
-      word = word.slice(0, word.length - final.character.length);
+      word = word.slice(0, word.length - final.character.length)
     }
-  });
+  })
 
   // NOTE: Check medial
   if (word.length > 1 && word !== 'oo') {
     if (
-      word.startsWith('u') &&
-      (transcript.initialCharacter === 'q' ||
-        ['y', 'i', 'ê', 'ơ', 'â', 'iê', 'yê', 'ia', 'ya'].includes(
+      word.startsWith('u')
+      && (transcript.initialCharacter === 'q'
+        || ['y', 'i', 'ê', 'ơ', 'â', 'iê', 'yê', 'ia', 'ya'].includes(
           word.slice(1),
         ))
     ) {
-      transcript.medial = medialList[0]!.phoneme;
-      transcript.medialCharacter = medialList[0]!.character;
+      transcript.medial = medialList[0]!.phoneme
+      transcript.medialCharacter = medialList[0]!.character
 
-      word = word.slice(1);
-    } else if (word.startsWith('o')) {
-      transcript.medial = medialList[1]!.phoneme;
-      transcript.medialCharacter = medialList[1]!.character;
+      word = word.slice(1)
+    }
+    else if (word.startsWith('o')) {
+      transcript.medial = medialList[1]!.phoneme
+      transcript.medialCharacter = medialList[1]!.character
 
-      word = word.slice(1);
+      word = word.slice(1)
     }
   }
 
   if (
-    word === 'o' &&
-    transcript.finalCharacter &&
-    ['nh', 'ng', 'ch', 'c'].includes(transcript.finalCharacter)
+    word === 'o'
+    && (transcript.finalCharacter !== undefined)
+    && ['nh', 'ng', 'ch', 'c'].includes(transcript.finalCharacter)
   ) {
-    const main = mainList.filter((main) => main.phoneme === '-ɔ-');
+    const main = mainList.filter(main => main.phoneme === '-ɔ-')
 
-    transcript.main = main[0]!.phoneme;
-    transcript.mainCharacter = main[0]!.character;
+    transcript.main = main[0]!.phoneme
+    transcript.mainCharacter = main[0]!.character
 
-    word = word.slice(1);
-  } else {
+    word = word.slice(1)
+  }
+  else {
     // NOTE: Check main
     mainList.forEach((main) => {
       if (word === main.character) {
-        transcript.main = main.phoneme;
-        transcript.mainCharacter = main.character;
+        transcript.main = main.phoneme
+        transcript.mainCharacter = main.character
 
-        word = word.slice(main.character.length);
+        word = word.slice(main.character.length)
       }
-    });
+    })
   }
 
-  return transcript;
-};
+  return transcript
+}
 
-export const phoneticTranscriptWord = (word: string) => {
-  return word.replaceAll(/[^\P{L}]+/gmu, (word) => {
+export function phoneticTranscriptWord(word: string) {
+  return word.replaceAll(/\p{L}+/gu, (word) => {
     try {
-      return transcriptToString(buildPhoneticTranscript(word));
-    } catch (e) {
-      return word;
+      return transcriptToString(buildPhoneticTranscript(word))
     }
-  });
-};
+    catch {
+      return word
+    }
+  })
+}
 
-export const phoneticTranscriptSentence = (sentence: string): string => {
+export function phoneticTranscriptSentence(sentence: string): string {
   return sentence
     .split(' ')
-    .map((word) => phoneticTranscriptWord(word))
-    .join(' ');
-};
+    .map(word => phoneticTranscriptWord(word))
+    .join(' ')
+}
