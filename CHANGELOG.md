@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/DuckyMomo20012/vietnamese-phonetic-transcript/compare/v1.0.0...v1.0.1) (2026-08-24)
+
+
+### Bug Fixes
+
+* eslint errors ([e391733](https://github.com/DuckyMomo20012/vietnamese-phonetic-transcript/commit/e39173324afa095f76232fd6da5ea3d7d93b3975))
+
 ## 1.0.0 (2025-09-13)
 
 
